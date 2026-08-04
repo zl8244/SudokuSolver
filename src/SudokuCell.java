@@ -12,6 +12,10 @@ public class SudokuCell {
         return finalAnswer;
     }
 
+    public void setFinalAnswer(int value) {
+        finalAnswer = value;
+    }
+
     public void addPossibileAnswer(int answer) {
         possibleAnswers.add(answer);
     }

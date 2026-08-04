@@ -5,17 +5,24 @@ public class SudokuBoard {
     // May just end up being a check for if the cell has the variable set 
     private boolean[][] answeredBoard = new boolean[9][9];
 
-    // This should be an array of boxes
-    // Each box should have an array of numbers
-    // Thus kind of a 2d array?
-    private SudokuBox[] board = new SudokuBox[9];
+    // Translation of box indicies to sudoku format:
+    // 012
+    // 345
+    // 678
+    private SudokuBox[] boxes = new SudokuBox[9];
+
+    public SudokuBoard() {
+        for (int i = 0; i < boxes.length; i++) {
+            boxes[i] = new SudokuBox();
+        } 
+    }
 
     public int[][] getDisplayBoard() {
         return displayBoard;
     }
 
     public SudokuBox getSudokuBox(int idx) {
-        return board[idx];
+        return boxes[idx];
     }
     
     public void setBoard(int x, int y, int value) {
@@ -29,6 +36,20 @@ public class SudokuBoard {
             answeredBoard[x][y] = true;
         }
     }
+
+    public boolean isBoardValid() {
+        for(SudokuBox box : boxes) {
+            if(!box.checkBoxValidity()) {
+                return false;
+            }
+        }
+
+        // TODO Add in rows and columns checks
+
+        return true;
+    }
+
+    // TODO: Set up the checks for rows and columns
 
     public String toString() {
         String boardString = "";
