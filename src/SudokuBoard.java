@@ -1,3 +1,5 @@
+import java.util.HashSet;
+
 public class SudokuBoard {
     private int[][] displayBoard = new int[9][9];
 
@@ -45,6 +47,177 @@ public class SudokuBoard {
         }
 
         // TODO Add in rows and columns checks
+        
+        // Check rows
+        // rows 0 to 2 use boxes 0 to 2
+        // rows 3 to 5 use boxes 3 to 5
+        // rows 6 to 8 use boxes 6 to 8
+        int rowIdx = 0;
+        while(rowIdx < 9) {
+            HashSet<Integer> row = new HashSet<>();
+            SudokuBox[] interestedBoxes = new SudokuBox[3];
+            if(rowIdx <= 2) {
+                interestedBoxes[0] = boxes[0];
+                interestedBoxes[1] = boxes[1];
+                interestedBoxes[2] = boxes[2];
+                
+                switch (rowIdx) {
+                    case 0:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 0; j < 3; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 1:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 3; j < 6; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 2:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 6; j < 9; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            } else if(rowIdx <= 5) {
+                interestedBoxes[0] = boxes[3];
+                interestedBoxes[1] = boxes[4];
+                interestedBoxes[2] = boxes[5];
+
+                switch (rowIdx) {
+                    case 3:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 0; j < 3; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 4:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 3; j < 6; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 5:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 6; j < 9; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            } else {
+                interestedBoxes[0] = boxes[6];
+                interestedBoxes[1] = boxes[7];
+                interestedBoxes[2] = boxes[8];
+
+                switch (rowIdx) {
+                    case 6:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 0; j < 3; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 7:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 3; j < 6; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    
+                    case 8:
+                        for(int i = 0; i < 3; i++) {
+                            for(int j = 6; j < 9; j++) {
+                                int value = interestedBoxes[i].getSudokuCell(j).getFinalAnswer();
+                                if(value != 0) {
+                                    if(row.contains(value)) {
+                                        return false;
+                                    } else {
+                                        row.add(value);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+            rowIdx++;
+        }
 
         return true;
     }

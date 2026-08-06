@@ -7,7 +7,7 @@ public class Main {
         SudokuBoard sudokuBoard = new SudokuBoard();
         System.out.println(sudokuBoard);
 
-        File example = new File("../test_cases/exampleTemplate.txt");
+        File example = new File("../test_cases/invalidBoxExample.txt");
         String exampleText = "";
         try (Scanner reader = new Scanner(example)) {
             while (reader.hasNextLine()) {
