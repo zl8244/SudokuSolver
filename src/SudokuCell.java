@@ -1,19 +1,29 @@
-import java.util.HashSet;
+import java.util.ArrayList;
 
 public class SudokuCell {
-    private int finalAnswer;
-    private HashSet<Integer> possibleAnswers = new HashSet<>();
+    private int value;
+    private ArrayList<Integer> possibleAnswers;
 
     public SudokuCell() {
-        finalAnswer = 0;
+        this.value = 0;
+        this.possibleAnswers = new ArrayList<>();
     }
 
-    public int getFinalAnswer() {
-        return finalAnswer;
+    public SudokuCell(int value) {
+        this.value = value;
+        this.possibleAnswers = null;
     }
 
-    public void setFinalAnswer(int value) {
-        finalAnswer = value;
+    public int getValue() {
+        return value;
+    }
+
+    public ArrayList<Integer> getPossibleAnswers() {
+        return possibleAnswers;
+    }
+
+    public void setValue(int value) {
+        this.value = value;
     }
 
     public void addPossibileAnswer(int answer) {
