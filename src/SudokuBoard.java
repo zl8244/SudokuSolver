@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class SudokuBoard {
-    private int[][] board = new int[9][9];
-
     private SudokuCell[][] cells = new SudokuCell[9][9];
 
     public SudokuBoard() {
@@ -16,25 +14,15 @@ public class SudokuBoard {
         } 
     }
 
-    public int[][] getBoard() {
-        return board;
+    public SudokuCell[][] getCells() {
+        return cells;
     }
 
-    //Temporary code for dev purposes
-    //Final product may load the board a different way
-    //Regardless, I don't want to have to type out a whole sudoku board every time I want to test something
-    public void loadBoard(File filename) {
-        try (Scanner reader = new Scanner(filename)) {
-            int rowIdx = 0;
-            while (reader.hasNextLine()) {
-                String data = reader.nextLine();
-                for (int i = 0; i < 9; i++) {
-                    cells[rowIdx][i].setValue(data.charAt(i) - '0');
-                }
-                rowIdx++;
+    public void loadBoard(int[][] arr) {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                cells[i][j].setValue(arr[i][j]);
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         }
     }
 
@@ -98,11 +86,32 @@ public class SudokuBoard {
     }
 
     public void setAllPossibleAnswers() {
-        
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                if (cells[row][col].getValue() == 0) {
+                    for (int i = 1; i <= 9; i++) {
+                        cells[row][col].setValue(i);
+                        if(isBoardValid()) {
+                            cells[row][col].addPossibleAnswer(i);
+                        }
+                        cells[row][col].setValue(0);
+                    }
+                }
+            }
+        }
     }
 
     public void solve() {
-        
+        setAllPossibleAnswers();
+
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if(cells[i][j].getPossibleAnswers().size() == 1) {
+                    int value = cells[i][j].getPossibleAnswers().get(0);
+                    cells[i][j].setValue(value);
+                }
+            }
+        }
     }
 
     public String toString() {
