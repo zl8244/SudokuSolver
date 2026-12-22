@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class SudokuBoard {
-    private SudokuCell[][] cells = new SudokuCell[9][9];
+    private final SudokuCell[][] cells = new SudokuCell[9][9];
 
     public SudokuBoard() {
         for (int i = 0; i < 9; i++) {
@@ -98,31 +98,65 @@ public class SudokuBoard {
         }
     }
 
+    private boolean solveDFS(int row, int col) {
+        if (row == 8 && col == 9) {
+            return true;
+        }
+
+        if (col == 9) {
+            row++;
+            col = 0;
+        }
+
+        if (cells[row][col].getValue() != 0) {
+            return solveDFS(row, col+1);
+        }
+
+        for (int possibleAnswer: cells[row][col].getPossibleAnswers()) {
+            cells[row][col].setValue(possibleAnswer);
+            if(isBoardValid()) {
+                if(solveDFS(row, col+1)) {
+                    return true;
+                }
+            }
+            cells[row][col].setValue(0);
+        }
+
+        return false;
+    }
+
     public void solve() {
         setAllPossibleAnswers();
 
+        //Cells with only one possible answer are basically already solved, just need to fill in the blanks
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
                 if(cells[i][j].getPossibleAnswers().size() == 1) {
-                    int value = cells[i][j].getPossibleAnswers().get(0);
+                    int value = cells[i][j].getPossibleAnswers().getFirst();
                     cells[i][j].setValue(value);
                 }
             }
         }
+
+        /*
+        Idea: Implement a DFS going through the cells
+              Use the possible answers lists as the possiblitites to explore rather than all nums 1-9
+        */
+        solveDFS(0, 0);
     }
 
     public String toString() {
-        String boardString = "";
+        StringBuilder boardString = new StringBuilder();
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                boardString += cells[i][j].getValue();
+                boardString.append(cells[i][j].getValue());
             }
-            boardString += '\n';
+            boardString.append('\n');
         }
         
         //Remove the last \n from the string, just for better looking output
-        boardString = boardString.substring(0, boardString.length()-1);
+        boardString = new StringBuilder(boardString.substring(0, boardString.length() - 1));
         
-        return boardString;
+        return boardString.toString();
     }
 }
