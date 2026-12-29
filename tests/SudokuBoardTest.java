@@ -17,77 +17,59 @@ class SudokuBoardTest {
     @Test
     void testLoadBoard() {
         SudokuBoard board = new SudokuBoard();
-        int[][] arr = {
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1},
-            {1,1,1,1,1,1,1,1,1}
-        };
         String str = "111111111\n111111111\n111111111\n111111111\n111111111\n111111111\n111111111\n111111111\n111111111";
-        board.loadBoard(arr);
+        board.loadBoard(
+            "111111111" + "111111111" + "111111111" +
+            "111111111" + "111111111" + "111111111" +
+            "111111111" + "111111111" + "111111111"
+        );
         assertEquals(str, board.toString());
-        
+    }
+
+    @Test
+    void testLoadBoardRejectsInvalidInput() {
+        SudokuBoard board = new SudokuBoard();
+
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard(null));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(80)));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(82)));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(80) + "x"));
     }
 
     @Test
     void testIsBoardValid() {
         SudokuBoard board = new SudokuBoard();
-        int[][] arr = {
-            {1,2,3,4,5,6,7,8,9},
-            {4,5,6,7,8,9,1,2,3},
-            {7,8,9,1,2,3,4,5,6},
-            {2,3,4,5,6,7,8,9,1},
-            {5,6,7,8,9,1,2,3,4},
-            {8,9,1,2,3,4,5,6,7},
-            {3,4,5,6,7,8,9,1,2},
-            {6,7,8,9,1,2,3,4,5},
-            {9,1,2,3,4,5,6,7,8}
-        };
-        board.loadBoard(arr);
+        board.loadBoard(
+            "123456789" + "456789123" + "789123456" +
+            "234567891" + "567891234" + "891234567" +
+            "345678912" + "678912345" + "912345678"
+        );
         assertTrue(board.isBoardValid());
     }
+
     @Test
     void testIsBoardInvalid() {
         SudokuBoard board = new SudokuBoard();
-        int[][] arr = {
-            {0,0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0,0},
-            {0,0,0,1,2,3,0,0,0},
-            {0,0,0,4,5,6,0,0,0},
-            {0,0,0,7,8,5,0,0,0},
-            {0,0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0,0}
-        };
-        board.loadBoard(arr);
+        board.loadBoard(
+            "000000000" + "000000000" + "000000000" +
+            "000123000" + "000456000" + "000785000" +
+            "000000000" + "000000000" + "000000000"
+        );
         assertFalse(board.isBoardValid());
     }
 
     @Test
     void testSetAllPossibleAnswers() {
         SudokuBoard board = new SudokuBoard();
-        int[][] arr = {
-            {0,2,3,4,5,6,7,8,9},
-            {4,5,6,7,8,9,0,2,3},
-            {7,8,9,0,2,3,4,5,6},
-            {2,3,4,5,6,7,8,9,0},
-            {5,6,7,8,9,0,2,3,4},
-            {8,9,0,2,3,4,5,6,7},
-            {3,4,5,6,7,8,9,0,2},
-            {6,7,8,9,0,2,3,4,5},
-            {9,0,2,3,4,5,6,7,8}
-        };
-        board.loadBoard(arr);
+        board.loadBoard(
+            "023456789" + "456789023" + "789023456" +
+            "234567890" + "567890234" + "890234567" +
+            "345678902" + "678902345" + "902345678"
+        );
         board.setAllPossibleAnswers();
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                if (arr[i][j] == 0) {
+                if (board.getCells()[i][j].getValue() == 0) {
                     assertEquals(1, board.getCells()[i][j].getPossibleAnswers().size());
                     assertEquals(1, board.getCells()[i][j].getPossibleAnswers().getFirst());
                 }
@@ -95,7 +77,25 @@ class SudokuBoardTest {
         }
     }
 
-    // @Test
-    // void testSolve() {
-    // }
+    @Test
+    void testSolve() {
+        SudokuBoard board = new SudokuBoard();
+        board.loadBoard(
+            "530070000" + "600195000" + "098000060" +
+            "800060003" + "400803001" + "700020006" +
+            "060000280" + "000419005" + "000080079"
+        );
+        board.solve();
+        
+        SudokuBoard answerBoard = new SudokuBoard();
+        answerBoard.loadBoard(
+            "534678912" + "672195348" + "198342567" +
+            "859761423" + "426853791" + "713924856" +
+            "961537284" + "287419635" + "345286179"
+        );
+
+        assertTrue(board.isBoardValid());
+        assertTrue(answerBoard.isBoardValid());
+        assertEquals(answerBoard.toString(), board.toString());
+    }
 }

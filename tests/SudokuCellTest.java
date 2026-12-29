@@ -40,6 +40,6 @@ class SudokuCellTest {
         cell.addPossibleAnswer(1);
         assertNotNull(cell.getPossibleAnswers());
         assertEquals(1, cell.getPossibleAnswers().size());
-        assertEquals(1, cell.getPossibleAnswers().get(0));
+        assertEquals(1, cell.getPossibleAnswers().getFirst());
     }
 }

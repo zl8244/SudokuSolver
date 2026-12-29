@@ -1,20 +1,32 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        SudokuBoard sudokuBoard = new SudokuBoard();
-        int[][] arr = {
-            {0,2,3,4,5,6,7,8,9},
-            {4,5,6,7,8,9,0,2,3},
-            {7,8,9,0,2,3,4,5,6},
-            {2,3,4,5,6,7,8,9,0},
-            {5,6,7,8,9,0,2,3,4},
-            {8,9,0,2,3,4,5,6,7},
-            {3,4,5,6,7,8,9,0,2},
-            {6,7,8,9,0,2,3,4,5},
-            {9,0,2,3,4,5,6,7,8}
-        };
-        sudokuBoard.loadBoard(arr);
-        sudokuBoard.solve();
-        System.out.println(sudokuBoard);
-        System.out.println(sudokuBoard.isBoardValid());
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (true) {
+                System.out.println("Enter the Sudoku board as a single line of 81 digits (0 for empty cells)");
+                System.out.println("Or enter 'q' to quit.");
+
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
+
+                String input = scanner.nextLine();
+                if (input.trim().equalsIgnoreCase("q")) {
+                    break;
+                }
+
+                SudokuBoard sudokuBoard = new SudokuBoard();
+                try {
+                    sudokuBoard.loadBoard(input);
+                    System.out.println("Solving...");
+                    sudokuBoard.solve();
+                    System.out.println("Solved Sudoku Board:");
+                    System.out.println(sudokuBoard);
+                } catch (IllegalArgumentException exception) {
+                    System.out.println("Invalid board: " + exception.getMessage());
+                }
+            }
+        }
     }
 }
