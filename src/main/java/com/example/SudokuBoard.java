@@ -1,3 +1,5 @@
+package com.example;
+
 import java.util.ArrayList;
 
 public class SudokuBoard {
@@ -148,7 +150,7 @@ public class SudokuBoard {
         while (row < 9) {
             for (int col = 0; col < 9; col++) {
                 if (cells[row][col].getPossibleAnswers().size() == 1) {
-                    int value = cells[row][col].getPossibleAnswers().getFirst();
+                    int value = cells[row][col].getPossibleAnswers().get(0);
                     cells[row][col].setValue(value);
                     cells[row][col].getPossibleAnswers().clear();
                     setAllPossibleAnswers();
