@@ -1,4 +1,4 @@
-package com.example;
+package com.example.sudokusolver;
 
 import java.util.Scanner;
 
