@@ -1,3 +1,5 @@
+package com.example.sudokusolver;
+
 import java.util.ArrayList;
 
 public class SudokuCell {

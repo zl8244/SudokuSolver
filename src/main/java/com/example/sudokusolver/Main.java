@@ -1,3 +1,5 @@
+package com.example.sudokusolver;
+
 import java.util.Scanner;
 
 public class Main {

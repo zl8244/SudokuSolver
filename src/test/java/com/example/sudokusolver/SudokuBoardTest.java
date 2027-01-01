@@ -1,3 +1,5 @@
+package com.example.sudokusolver;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,11 +31,25 @@ class SudokuBoardTest {
     @Test
     void testLoadBoardRejectsInvalidInput() {
         SudokuBoard board = new SudokuBoard();
+        StringBuilder badInput1 = new StringBuilder();
+        StringBuilder badInput2 = new StringBuilder();
+        StringBuilder badInput3 = new StringBuilder();
+
+        for (int i = 0; i < 80; i++) {
+            badInput1.append("1");
+        }
+        for (int i = 0; i < 82; i++) {
+            badInput2.append("1");
+        }
+        for (int i = 0; i < 80; i++) {
+            badInput3.append("1");
+        }
+        badInput3.append("x");
 
         assertThrows(IllegalArgumentException.class, () -> board.loadBoard(null));
-        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(80)));
-        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(82)));
-        assertThrows(IllegalArgumentException.class, () -> board.loadBoard("1".repeat(80) + "x"));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard(badInput1.toString()));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard(badInput2.toString()));
+        assertThrows(IllegalArgumentException.class, () -> board.loadBoard(badInput3.toString()));
     }
 
     @Test
@@ -71,7 +87,7 @@ class SudokuBoardTest {
             for (int j = 0; j < 9; j++) {
                 if (board.getCells()[i][j].getValue() == 0) {
                     assertEquals(1, board.getCells()[i][j].getPossibleAnswers().size());
-                    assertEquals(1, board.getCells()[i][j].getPossibleAnswers().getFirst());
+                    assertEquals(1, board.getCells()[i][j].getPossibleAnswers().get(0));
                 }
             }
         }

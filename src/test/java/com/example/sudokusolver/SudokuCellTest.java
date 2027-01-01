@@ -1,3 +1,5 @@
+package com.example.sudokusolver;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,6 +42,6 @@ class SudokuCellTest {
         cell.addPossibleAnswer(1);
         assertNotNull(cell.getPossibleAnswers());
         assertEquals(1, cell.getPossibleAnswers().size());
-        assertEquals(1, cell.getPossibleAnswers().getFirst());
+        assertEquals(1, cell.getPossibleAnswers().get(0));
     }
 }
